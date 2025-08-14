@@ -1,0 +1,861 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;\f1\fnil\fcharset0 Menlo-Italic;}
+{\colortbl;\red255\green255\blue255;\red42\green44\blue51;\red255\green255\blue255;\red219\green63\blue57;
+\red167\green87\blue5;\red66\green147\blue62;\red50\green94\blue238;\red143\green144\blue150;\red147\green0\blue147;
+}
+{\*\expandedcolortbl;;\cssrgb\c21961\c22745\c25882;\cssrgb\c100000\c100000\c100000;\cssrgb\c89412\c33725\c28627;
+\cssrgb\c71765\c41961\c392;\cssrgb\c31373\c63137\c30980;\cssrgb\c25098\c47059\c94902;\cssrgb\c62745\c63137\c65490;\cssrgb\c65098\c14902\c64314;
+}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs28 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 <!DOCTYPE html>\
+<\cf4 \strokec4 html \cf5 \strokec5 lang\cf2 \strokec2 ="\cf6 \strokec6 en\cf2 \strokec2 ">\
+<\cf4 \strokec4 head\cf2 \strokec2 >\
+    <\cf4 \strokec4 meta \cf5 \strokec5 charset\cf2 \strokec2 ="\cf6 \strokec6 UTF-8\cf2 \strokec2 ">\
+    <\cf4 \strokec4 meta \cf5 \strokec5 name\cf2 \strokec2 ="\cf6 \strokec6 viewport\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 content\cf2 \strokec2 ="\cf6 \strokec6 width=device-width, initial-scale=1.0\cf2 \strokec2 ">\
+    <\cf4 \strokec4 title\cf2 \strokec2 >Potty Training Tracker</\cf4 \strokec4 title\cf2 \strokec2 >\
+    <\cf4 \strokec4 style\cf2 \strokec2 >\
+        \cf6 \strokec6 *\cf2 \strokec2  \{\
+            \cf4 \strokec4 margin\cf2 \strokec2 : \cf5 \strokec5 0\cf2 \strokec2 ;\
+            \cf4 \strokec4 padding\cf2 \strokec2 : \cf5 \strokec5 0\cf2 \strokec2 ;\
+            \cf4 \strokec4 box-sizing\cf2 \strokec2 : border-box;\
+        \}\
+        \
+        \cf6 \strokec6 body\cf2 \strokec2  \{\
+            \cf4 \strokec4 font-family\cf2 \strokec2 : -apple-system, BlinkMacSystemFont, \cf6 \strokec6 'Segoe UI'\cf2 \strokec2 , Roboto, sans-serif;\
+            \cf4 \strokec4 background\cf2 \strokec2 : #b9cdd4;\
+            \cf4 \strokec4 min-height\cf2 \strokec2 : \cf5 \strokec5 100\cf2 \strokec2 vh;\
+            \cf4 \strokec4 color\cf2 \strokec2 : #333;\
+        \}\
+        \
+        \cf6 \strokec6 .app-container\cf2 \strokec2  \{\
+            \cf4 \strokec4 max-width\cf2 \strokec2 : \cf5 \strokec5 400\cf2 \strokec2 px;\
+            \cf4 \strokec4 margin\cf2 \strokec2 : \cf5 \strokec5 0\cf2 \strokec2  auto;\
+            \cf4 \strokec4 background\cf2 \strokec2 : white;\
+            \cf4 \strokec4 min-height\cf2 \strokec2 : \cf5 \strokec5 100\cf2 \strokec2 vh;\
+            \cf4 \strokec4 position\cf2 \strokec2 : relative;\
+            \cf4 \strokec4 box-shadow\cf2 \strokec2 : \cf5 \strokec5 0\cf2 \strokec2  \cf5 \strokec5 0\cf2 \strokec2  \cf5 \strokec5 20\cf2 \strokec2 px \cf7 \strokec7 rgba\cf2 \strokec2 (\cf5 \strokec5 0\cf2 \strokec2 ,\cf5 \strokec5 0\cf2 \strokec2 ,\cf5 \strokec5 0\cf2 \strokec2 ,\cf5 \strokec5 0.1\cf2 \strokec2 );\
+        \}\
+        \
+        \cf6 \strokec6 .header\cf2 \strokec2  \{\
+            \cf4 \strokec4 background\cf2 \strokec2 : #7588af;\
+            \cf4 \strokec4 color\cf2 \strokec2 : white;\
+            \cf4 \strokec4 padding\cf2 \strokec2 : \cf5 \strokec5 20\cf2 \strokec2 px;\
+            \cf4 \strokec4 text-align\cf2 \strokec2 : center;\
+            \cf4 \strokec4 position\cf2 \strokec2 : sticky;\
+            \cf4 \strokec4 top\cf2 \strokec2 : \cf5 \strokec5 0\cf2 \strokec2 ;\
+            \cf4 \strokec4 z-index\cf2 \strokec2 : \cf5 \strokec5 100\cf2 \strokec2 ;\
+        \}\
+        \
+        \cf6 \strokec6 .header h1\cf2 \strokec2  \{\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 24\cf2 \strokec2 px;\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 5\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .header p\cf2 \strokec2  \{\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 14\cf2 \strokec2 px;\
+            \cf4 \strokec4 opacity\cf2 \strokec2 : \cf5 \strokec5 0.9\cf2 \strokec2 ;\
+        \}\
+        \
+        \cf6 \strokec6 .nav-tabs\cf2 \strokec2  \{\
+            \cf4 \strokec4 display\cf2 \strokec2 : flex;\
+            \cf4 \strokec4 background\cf2 \strokec2 : #f8f9fa;\
+            \cf4 \strokec4 border-bottom\cf2 \strokec2 : \cf5 \strokec5 1\cf2 \strokec2 px solid #dee2e6;\
+        \}\
+        \
+        \cf6 \strokec6 .nav-tab\cf2 \strokec2  \{\
+            \cf4 \strokec4 flex\cf2 \strokec2 : \cf5 \strokec5 1\cf2 \strokec2 ;\
+            \cf4 \strokec4 padding\cf2 \strokec2 : \cf5 \strokec5 15\cf2 \strokec2 px \cf5 \strokec5 10\cf2 \strokec2 px;\
+            \cf4 \strokec4 background\cf2 \strokec2 : none;\
+            \cf4 \strokec4 border\cf2 \strokec2 : none;\
+            \cf4 \strokec4 cursor\cf2 \strokec2 : pointer;\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 14\cf2 \strokec2 px;\
+            \cf4 \strokec4 font-weight\cf2 \strokec2 : \cf5 \strokec5 500\cf2 \strokec2 ;\
+            \cf4 \strokec4 transition\cf2 \strokec2 : all \cf5 \strokec5 0.3\cf2 \strokec2 s ease;\
+        \}\
+        \
+        \cf6 \strokec6 .nav-tab.active\cf2 \strokec2  \{\
+            \cf4 \strokec4 background\cf2 \strokec2 : white;\
+            \cf4 \strokec4 color\cf2 \strokec2 : #7588af;\
+            \cf4 \strokec4 border-bottom\cf2 \strokec2 : \cf5 \strokec5 3\cf2 \strokec2 px solid #7588af;\
+        \}\
+        \
+        \cf6 \strokec6 .tab-content\cf2 \strokec2  \{\
+            \cf4 \strokec4 display\cf2 \strokec2 : none;\
+            \cf4 \strokec4 padding\cf2 \strokec2 : \cf5 \strokec5 20\cf2 \strokec2 px;\
+            \cf4 \strokec4 min-height\cf2 \strokec2 : \cf5 \strokec5 60\cf2 \strokec2 vh;\
+        \}\
+        \
+        \cf6 \strokec6 .tab-content.active\cf2 \strokec2  \{\
+            \cf4 \strokec4 display\cf2 \strokec2 : block;\
+        \}\
+        \
+        \cf6 \strokec6 .day-selector\cf2 \strokec2  \{\
+            \cf4 \strokec4 display\cf2 \strokec2 : flex;\
+            \cf4 \strokec4 align-items\cf2 \strokec2 : center;\
+            \cf4 \strokec4 justify-content\cf2 \strokec2 : center;\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 20\cf2 \strokec2 px;\
+            \cf4 \strokec4 gap\cf2 \strokec2 : \cf5 \strokec5 15\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .day-btn\cf2 \strokec2  \{\
+            \cf4 \strokec4 background\cf2 \strokec2 : #7588af;\
+            \cf4 \strokec4 color\cf2 \strokec2 : white;\
+            \cf4 \strokec4 border\cf2 \strokec2 : none;\
+            \cf4 \strokec4 width\cf2 \strokec2 : \cf5 \strokec5 40\cf2 \strokec2 px;\
+            \cf4 \strokec4 height\cf2 \strokec2 : \cf5 \strokec5 40\cf2 \strokec2 px;\
+            \cf4 \strokec4 border-radius\cf2 \strokec2 : \cf5 \strokec5 50\cf2 \strokec2 %;\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 18\cf2 \strokec2 px;\
+            \cf4 \strokec4 cursor\cf2 \strokec2 : pointer;\
+            \cf4 \strokec4 transition\cf2 \strokec2 : transform \cf5 \strokec5 0.2\cf2 \strokec2 s;\
+        \}\
+        \
+        \cf6 \strokec6 .day-btn:hover\cf2 \strokec2  \{\
+            \cf4 \strokec4 transform\cf2 \strokec2 : \cf7 \strokec7 scale\cf2 \strokec2 (\cf5 \strokec5 1.1\cf2 \strokec2 );\
+        \}\
+        \
+        \cf6 \strokec6 .current-day\cf2 \strokec2  \{\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 24\cf2 \strokec2 px;\
+            \cf4 \strokec4 font-weight\cf2 \strokec2 : bold;\
+            \cf4 \strokec4 color\cf2 \strokec2 : #7588af;\
+            \cf4 \strokec4 min-width\cf2 \strokec2 : \cf5 \strokec5 60\cf2 \strokec2 px;\
+            \cf4 \strokec4 text-align\cf2 \strokec2 : center;\
+        \}\
+        \
+        \cf6 \strokec6 .tracker-card\cf2 \strokec2  \{\
+            \cf4 \strokec4 background\cf2 \strokec2 : #f8f9fa;\
+            \cf4 \strokec4 border-radius\cf2 \strokec2 : \cf5 \strokec5 12\cf2 \strokec2 px;\
+            \cf4 \strokec4 padding\cf2 \strokec2 : \cf5 \strokec5 20\cf2 \strokec2 px;\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 20\cf2 \strokec2 px;\
+            \cf4 \strokec4 border-left\cf2 \strokec2 : \cf5 \strokec5 4\cf2 \strokec2 px solid #7588af;\
+        \}\
+        \
+        \cf6 \strokec6 .tracker-section\cf2 \strokec2  \{\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 25\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .tracker-section h3\cf2 \strokec2  \{\
+            \cf4 \strokec4 color\cf2 \strokec2 : #7588af;\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 15\cf2 \strokec2 px;\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 18\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .option-group\cf2 \strokec2  \{\
+            \cf4 \strokec4 display\cf2 \strokec2 : grid;\
+            \cf4 \strokec4 grid-template-columns\cf2 \strokec2 : \cf5 \strokec5 1\cf2 \strokec2 fr \cf5 \strokec5 1\cf2 \strokec2 fr;\
+            \cf4 \strokec4 gap\cf2 \strokec2 : \cf5 \strokec5 10\cf2 \strokec2 px;\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 15\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .option-btn\cf2 \strokec2  \{\
+            \cf4 \strokec4 padding\cf2 \strokec2 : \cf5 \strokec5 12\cf2 \strokec2 px;\
+            \cf4 \strokec4 border\cf2 \strokec2 : \cf5 \strokec5 2\cf2 \strokec2 px solid #e9ecef;\
+            \cf4 \strokec4 border-radius\cf2 \strokec2 : \cf5 \strokec5 8\cf2 \strokec2 px;\
+            \cf4 \strokec4 background\cf2 \strokec2 : white;\
+            \cf4 \strokec4 cursor\cf2 \strokec2 : pointer;\
+            \cf4 \strokec4 text-align\cf2 \strokec2 : center;\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 14\cf2 \strokec2 px;\
+            \cf4 \strokec4 transition\cf2 \strokec2 : all \cf5 \strokec5 0.3\cf2 \strokec2 s ease;\
+        \}\
+        \
+        \cf6 \strokec6 .option-btn.selected\cf2 \strokec2  \{\
+            \cf4 \strokec4 border-color\cf2 \strokec2 : #7588af;\
+            \cf4 \strokec4 background\cf2 \strokec2 : #e8f5e8;\
+            \cf4 \strokec4 color\cf2 \strokec2 : #2e7d32;\
+        \}\
+        \
+        \cf6 \strokec6 .notes-section\cf2 \strokec2  \{\
+            \cf4 \strokec4 margin-top\cf2 \strokec2 : \cf5 \strokec5 20\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .notes-input\cf2 \strokec2  \{\
+            \cf4 \strokec4 width\cf2 \strokec2 : \cf5 \strokec5 100\cf2 \strokec2 %;\
+            \cf4 \strokec4 min-height\cf2 \strokec2 : \cf5 \strokec5 80\cf2 \strokec2 px;\
+            \cf4 \strokec4 padding\cf2 \strokec2 : \cf5 \strokec5 12\cf2 \strokec2 px;\
+            \cf4 \strokec4 border\cf2 \strokec2 : \cf5 \strokec5 2\cf2 \strokec2 px solid #e9ecef;\
+            \cf4 \strokec4 border-radius\cf2 \strokec2 : \cf5 \strokec5 8\cf2 \strokec2 px;\
+            \cf4 \strokec4 font-family\cf2 \strokec2 : inherit;\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 14\cf2 \strokec2 px;\
+            \cf4 \strokec4 resize\cf2 \strokec2 : vertical;\
+        \}\
+        \
+        \cf6 \strokec6 .save-btn\cf2 \strokec2  \{\
+            \cf4 \strokec4 background\cf2 \strokec2 : #7588af;\
+            \cf4 \strokec4 color\cf2 \strokec2 : white;\
+            \cf4 \strokec4 border\cf2 \strokec2 : none;\
+            \cf4 \strokec4 padding\cf2 \strokec2 : \cf5 \strokec5 12\cf2 \strokec2 px \cf5 \strokec5 24\cf2 \strokec2 px;\
+            \cf4 \strokec4 border-radius\cf2 \strokec2 : \cf5 \strokec5 8\cf2 \strokec2 px;\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 16\cf2 \strokec2 px;\
+            \cf4 \strokec4 cursor\cf2 \strokec2 : pointer;\
+            \cf4 \strokec4 width\cf2 \strokec2 : \cf5 \strokec5 100\cf2 \strokec2 %;\
+            \cf4 \strokec4 margin-top\cf2 \strokec2 : \cf5 \strokec5 15\cf2 \strokec2 px;\
+            \cf4 \strokec4 transition\cf2 \strokec2 : background \cf5 \strokec5 0.3\cf2 \strokec2 s ease;\
+        \}\
+        \
+        \cf6 \strokec6 .save-btn:hover\cf2 \strokec2  \{\
+            \cf4 \strokec4 background\cf2 \strokec2 : #677aa0;\
+        \}\
+        \
+        \cf6 \strokec6 .tips-card\cf2 \strokec2  \{\
+            \cf4 \strokec4 background\cf2 \strokec2 : #fff3cd;\
+            \cf4 \strokec4 border\cf2 \strokec2 : \cf5 \strokec5 1\cf2 \strokec2 px solid #ffeaa7;\
+            \cf4 \strokec4 border-radius\cf2 \strokec2 : \cf5 \strokec5 8\cf2 \strokec2 px;\
+            \cf4 \strokec4 padding\cf2 \strokec2 : \cf5 \strokec5 15\cf2 \strokec2 px;\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 15\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .tips-card h4\cf2 \strokec2  \{\
+            \cf4 \strokec4 color\cf2 \strokec2 : #856404;\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 8\cf2 \strokec2 px;\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 16\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .tips-card p\cf2 \strokec2 ,\cf6 \strokec6  .tips-card ul\cf2 \strokec2  \{\
+            \cf4 \strokec4 color\cf2 \strokec2 : #856404;\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 14\cf2 \strokec2 px;\
+            \cf4 \strokec4 line-height\cf2 \strokec2 : \cf5 \strokec5 1.5\cf2 \strokec2 ;\
+        \}\
+        \
+        \cf6 \strokec6 .tips-card ul\cf2 \strokec2  \{\
+            \cf4 \strokec4 margin-left\cf2 \strokec2 : \cf5 \strokec5 20\cf2 \strokec2 px;\
+            \cf4 \strokec4 margin-top\cf2 \strokec2 : \cf5 \strokec5 8\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .encouragement\cf2 \strokec2  \{\
+            \cf4 \strokec4 background\cf2 \strokec2 : #d4edda;\
+            \cf4 \strokec4 border\cf2 \strokec2 : \cf5 \strokec5 1\cf2 \strokec2 px solid #c3e6cb;\
+            \cf4 \strokec4 border-radius\cf2 \strokec2 : \cf5 \strokec5 8\cf2 \strokec2 px;\
+            \cf4 \strokec4 padding\cf2 \strokec2 : \cf5 \strokec5 15\cf2 \strokec2 px;\
+            \cf4 \strokec4 margin\cf2 \strokec2 : \cf5 \strokec5 20\cf2 \strokec2 px \cf5 \strokec5 0\cf2 \strokec2 ;\
+            \cf4 \strokec4 text-align\cf2 \strokec2 : center;\
+        \}\
+        \
+        \cf6 \strokec6 .encouragement h3\cf2 \strokec2  \{\
+            \cf4 \strokec4 color\cf2 \strokec2 : #155724;\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 8\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .encouragement p\cf2 \strokec2  \{\
+            \cf4 \strokec4 color\cf2 \strokec2 : #155724;\
+            \cf4 \strokec4 font-style\cf2 \strokec2 : italic;\
+        \}\
+        \
+        \cf6 \strokec6 .progress-summary\cf2 \strokec2  \{\
+            \cf4 \strokec4 background\cf2 \strokec2 : #e3f2fd;\
+            \cf4 \strokec4 border-radius\cf2 \strokec2 : \cf5 \strokec5 8\cf2 \strokec2 px;\
+            \cf4 \strokec4 padding\cf2 \strokec2 : \cf5 \strokec5 15\cf2 \strokec2 px;\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 20\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .progress-summary h3\cf2 \strokec2  \{\
+            \cf4 \strokec4 color\cf2 \strokec2 : #7588af;\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 10\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .stat\cf2 \strokec2  \{\
+            \cf4 \strokec4 display\cf2 \strokec2 : flex;\
+            \cf4 \strokec4 justify-content\cf2 \strokec2 : space-between;\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 5\cf2 \strokec2 px;\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 14\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .floating-fab\cf2 \strokec2  \{\
+            \cf4 \strokec4 position\cf2 \strokec2 : fixed;\
+            \cf4 \strokec4 bottom\cf2 \strokec2 : \cf5 \strokec5 20\cf2 \strokec2 px;\
+            \cf4 \strokec4 right\cf2 \strokec2 : \cf5 \strokec5 20\cf2 \strokec2 px;\
+            \cf4 \strokec4 background\cf2 \strokec2 : #7588af;\
+            \cf4 \strokec4 color\cf2 \strokec2 : white;\
+            \cf4 \strokec4 width\cf2 \strokec2 : \cf5 \strokec5 60\cf2 \strokec2 px;\
+            \cf4 \strokec4 height\cf2 \strokec2 : \cf5 \strokec5 60\cf2 \strokec2 px;\
+            \cf4 \strokec4 border-radius\cf2 \strokec2 : \cf5 \strokec5 50\cf2 \strokec2 %;\
+            \cf4 \strokec4 border\cf2 \strokec2 : none;\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 24\cf2 \strokec2 px;\
+            \cf4 \strokec4 cursor\cf2 \strokec2 : pointer;\
+            \cf4 \strokec4 box-shadow\cf2 \strokec2 : \cf5 \strokec5 0\cf2 \strokec2  \cf5 \strokec5 4\cf2 \strokec2 px \cf5 \strokec5 12\cf2 \strokec2 px \cf7 \strokec7 rgba\cf2 \strokec2 (\cf5 \strokec5 0\cf2 \strokec2 ,\cf5 \strokec5 0\cf2 \strokec2 ,\cf5 \strokec5 0\cf2 \strokec2 ,\cf5 \strokec5 0.3\cf2 \strokec2 );\
+            \cf4 \strokec4 transition\cf2 \strokec2 : transform \cf5 \strokec5 0.3\cf2 \strokec2 s ease;\
+        \}\
+        \
+        \cf6 \strokec6 .floating-fab:hover\cf2 \strokec2  \{\
+            \cf4 \strokec4 transform\cf2 \strokec2 : \cf7 \strokec7 scale\cf2 \strokec2 (\cf5 \strokec5 1.1\cf2 \strokec2 );\
+        \}\
+    </\cf4 \strokec4 style\cf2 \strokec2 >\
+</\cf4 \strokec4 head\cf2 \strokec2 >\
+<\cf4 \strokec4 body\cf2 \strokec2 >\
+    <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 app-container\cf2 \strokec2 ">\
+        <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 header\cf2 \strokec2 ">\
+            <\cf4 \strokec4 h1\cf2 \strokec2 >\uc0\u55357 \u57021  Potty Training Tracker</\cf4 \strokec4 h1\cf2 \strokec2 >\
+            <\cf4 \strokec4 p\cf2 \strokec2 >Your 2-week training companion</\cf4 \strokec4 p\cf2 \strokec2 >\
+        </\cf4 \strokec4 div\cf2 \strokec2 >\
+        \
+        <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 nav-tabs\cf2 \strokec2 ">\
+            <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 nav-tab active\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 showTab('tracker')\cf2 \strokec2 ">Today's Tracker</\cf4 \strokec4 button\cf2 \strokec2 >\
+            <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 nav-tab\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 showTab('tips')\cf2 \strokec2 ">Quick Tips</\cf4 \strokec4 button\cf2 \strokec2 >\
+            <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 nav-tab\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 showTab('progress')\cf2 \strokec2 ">Progress</\cf4 \strokec4 button\cf2 \strokec2 >\
+        </\cf4 \strokec4 div\cf2 \strokec2 >\
+        \
+        
+\f1\i \cf8 \strokec8 <!-- Tracker Tab -->
+\f0\i0 \cf2 \strokec2 \
+        <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 tab-content active\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 tracker\cf2 \strokec2 ">\
+            <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 day-selector\cf2 \strokec2 ">\
+                <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 day-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 changeDay(-1)\cf2 \strokec2 ">\'8b</\cf4 \strokec4 button\cf2 \strokec2 >\
+                <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 current-day\cf2 \strokec2 ">Day <\cf4 \strokec4 span \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 current-day-number\cf2 \strokec2 ">1</\cf4 \strokec4 span\cf2 \strokec2 ></\cf4 \strokec4 div\cf2 \strokec2 >\
+                <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 day-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 changeDay(1)\cf2 \strokec2 ">\'9b</\cf4 \strokec4 button\cf2 \strokec2 >\
+            </\cf4 \strokec4 div\cf2 \strokec2 >\
+            \
+            <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 tracker-card\cf2 \strokec2 ">\
+                <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 tracker-section\cf2 \strokec2 ">\
+                    <\cf4 \strokec4 h3\cf2 \strokec2 >\uc0\u55357 \u57021  Pee Tracking</\cf4 \strokec4 h3\cf2 \strokec2 >\
+                    <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 option-group\cf2 \strokec2 ">\
+                        <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 option-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 selectOption('pee', 'none')\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-type\cf2 \strokec2 ="\cf6 \strokec6 pee\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-value\cf2 \strokec2 ="\cf6 \strokec6 none\cf2 \strokec2 ">All in Underwear</\cf4 \strokec4 button\cf2 \strokec2 >\
+                        <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 option-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 selectOption('pee', 'partial')\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-type\cf2 \strokec2 ="\cf6 \strokec6 pee\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-value\cf2 \strokec2 ="\cf6 \strokec6 partial\cf2 \strokec2 ">Some in Potty</\cf4 \strokec4 button\cf2 \strokec2 >\
+                        <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 option-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 selectOption('pee', 'most')\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-type\cf2 \strokec2 ="\cf6 \strokec6 pee\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-value\cf2 \strokec2 ="\cf6 \strokec6 most\cf2 \strokec2 ">Most in Potty</\cf4 \strokec4 button\cf2 \strokec2 >\
+                        <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 option-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 selectOption('pee', 'all')\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-type\cf2 \strokec2 ="\cf6 \strokec6 pee\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-value\cf2 \strokec2 ="\cf6 \strokec6 all\cf2 \strokec2 ">All in Potty</\cf4 \strokec4 button\cf2 \strokec2 >\
+                    </\cf4 \strokec4 div\cf2 \strokec2 >\
+                </\cf4 \strokec4 div\cf2 \strokec2 >\
+                \
+                <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 tracker-section\cf2 \strokec2 ">\
+                    <\cf4 \strokec4 h3\cf2 \strokec2 >\uc0\u55357 \u56489  Poop Tracking</\cf4 \strokec4 h3\cf2 \strokec2 >\
+                    <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 option-group\cf2 \strokec2 ">\
+                        <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 option-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 selectOption('poop', 'none')\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-type\cf2 \strokec2 ="\cf6 \strokec6 poop\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-value\cf2 \strokec2 ="\cf6 \strokec6 none\cf2 \strokec2 ">All in Underwear</\cf4 \strokec4 button\cf2 \strokec2 >\
+                        <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 option-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 selectOption('poop', 'partial')\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-type\cf2 \strokec2 ="\cf6 \strokec6 poop\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-value\cf2 \strokec2 ="\cf6 \strokec6 partial\cf2 \strokec2 ">Some in Potty</\cf4 \strokec4 button\cf2 \strokec2 >\
+                        <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 option-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 selectOption('poop', 'most')\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-type\cf2 \strokec2 ="\cf6 \strokec6 poop\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-value\cf2 \strokec2 ="\cf6 \strokec6 most\cf2 \strokec2 ">Most in Potty</\cf4 \strokec4 button\cf2 \strokec2 >\
+                        <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 option-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 selectOption('poop', 'all')\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-type\cf2 \strokec2 ="\cf6 \strokec6 poop\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 data-value\cf2 \strokec2 ="\cf6 \strokec6 all\cf2 \strokec2 ">All in Potty</\cf4 \strokec4 button\cf2 \strokec2 >\
+                    </\cf4 \strokec4 div\cf2 \strokec2 >\
+                </\cf4 \strokec4 div\cf2 \strokec2 >\
+                \
+                <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 tracker-section\cf2 \strokec2 ">\
+                    <\cf4 \strokec4 h3\cf2 \strokec2 >\uc0\u55357 \u56541  Accident Count</\cf4 \strokec4 h3\cf2 \strokec2 >\
+                    <\cf4 \strokec4 div \cf5 \strokec5 style\cf2 \strokec2 ="\cf6 \strokec6 display: flex; align-items: center; gap: 15px; justify-content: center;\cf2 \strokec2 ">\
+                        <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 day-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 changeAccidents(-1)\cf2 \strokec2 ">-</\cf4 \strokec4 button\cf2 \strokec2 >\
+                        <\cf4 \strokec4 span \cf5 \strokec5 style\cf2 \strokec2 ="\cf6 \strokec6 font-size: 20px; min-width: 30px; text-align: center;\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 accident-count\cf2 \strokec2 ">0</\cf4 \strokec4 span\cf2 \strokec2 >\
+                        <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 day-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 changeAccidents(1)\cf2 \strokec2 ">+</\cf4 \strokec4 button\cf2 \strokec2 >\
+                    </\cf4 \strokec4 div\cf2 \strokec2 >\
+                </\cf4 \strokec4 div\cf2 \strokec2 >\
+                \
+                <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 notes-section\cf2 \strokec2 ">\
+                    <\cf4 \strokec4 h3\cf2 \strokec2 >\uc0\u55357 \u56523  Daily Notes</\cf4 \strokec4 h3\cf2 \strokec2 >\
+                    <\cf4 \strokec4 textarea \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 notes-input\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 daily-notes\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 placeholder\cf2 \strokec2 ="\cf6 \strokec6 How did today go? Any observations or wins?\cf2 \strokec2 "></\cf4 \strokec4 textarea\cf2 \strokec2 >\
+                </\cf4 \strokec4 div\cf2 \strokec2 >\
+                \
+                <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 save-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 saveDay()\cf2 \strokec2 ">Save Today's Progress</\cf4 \strokec4 button\cf2 \strokec2 >\
+            </\cf4 \strokec4 div\cf2 \strokec2 >\
+        </\cf4 \strokec4 div\cf2 \strokec2 >\
+        \
+        
+\f1\i \cf8 \strokec8 <!-- Tips Tab -->
+\f0\i0 \cf2 \strokec2 \
+        <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 tab-content\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 tips\cf2 \strokec2 ">\
+            <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 tips-card\cf2 \strokec2 ">\
+                <\cf4 \strokec4 h4\cf2 \strokec2 >\uc0\u55356 \u57263  Getting Started</\cf4 \strokec4 h4\cf2 \strokec2 >\
+                <\cf4 \strokec4 ul\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >Say matter-of-factly: "Pee and poop go in the potty"</\cf4 \strokec4 li\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >Watch for their 'tell' - they almost always do something right before they pee</\cf4 \strokec4 li\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >Naked time speeds learning - you'll learn their signals faster</\cf4 \strokec4 li\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >More liquid = more pee = more mental connections</\cf4 \strokec4 li\cf2 \strokec2 >\
+                </\cf4 \strokec4 ul\cf2 \strokec2 >\
+            </\cf4 \strokec4 div\cf2 \strokec2 >\
+            \
+            <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 tips-card\cf2 \strokec2 ">\
+                <\cf4 \strokec4 h4\cf2 \strokec2 >\uc0\u55358 \u56792  Stay Calm & Consistent</\cf4 \strokec4 h4\cf2 \strokec2 >\
+                <\cf4 \strokec4 ul\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >No praise, shame, pressure, rewards, or punishments</\cf4 \strokec4 li\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >Be matter-of-fact about accidents - try not to get upset</\cf4 \strokec4 li\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >Don't say poop is gross</\cf4 \strokec4 li\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >Share their happiness, but don't make it a big show</\cf4 \strokec4 li\cf2 \strokec2 >\
+                </\cf4 \strokec4 ul\cf2 \strokec2 >\
+            </\cf4 \strokec4 div\cf2 \strokec2 >\
+            \
+            <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 tips-card\cf2 \strokec2 ">\
+                <\cf4 \strokec4 h4\cf2 \strokec2 >\uc0\u9889  Quick Actions</\cf4 \strokec4 h4\cf2 \strokec2 >\
+                <\cf4 \strokec4 ul\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >If they start to pee, pick them up mid-stream to the potty</\cf4 \strokec4 li\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >If resistant, try not asking - just gently lead them</\cf4 \strokec4 li\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >Keep it fun and low-pressure</\cf4 \strokec4 li\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >Have them help with cleanup</\cf4 \strokec4 li\cf2 \strokec2 >\
+                </\cf4 \strokec4 ul\cf2 \strokec2 >\
+            </\cf4 \strokec4 div\cf2 \strokec2 >\
+            \
+            <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 tips-card\cf2 \strokec2 ">\
+                <\cf4 \strokec4 h4\cf2 \strokec2 >\uc0\u55356 \u57113  Night & Outings</\cf4 \strokec4 h4\cf2 \strokec2 >\
+                <\cf4 \strokec4 ul\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >Start asking if they need to pee when they wake at night</\cf4 \strokec4 li\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >Keep a mason jar by the bed for sleepy times</\cf4 \strokec4 li\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >Keep spare clothes and potty in the car</\cf4 \strokec4 li\cf2 \strokec2 >\
+                    <\cf4 \strokec4 li\cf2 \strokec2 >Stay home the first week if possible</\cf4 \strokec4 li\cf2 \strokec2 >\
+                </\cf4 \strokec4 ul\cf2 \strokec2 >\
+            </\cf4 \strokec4 div\cf2 \strokec2 >\
+            \
+            <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 encouragement\cf2 \strokec2 ">\
+                <\cf4 \strokec4 h3\cf2 \strokec2 >Remember: Have Faith!</\cf4 \strokec4 h3\cf2 \strokec2 >\
+                <\cf4 \strokec4 p\cf2 \strokec2 >It's 100% physiologically possible. Consistency is everything. Progress is measured in weeks, not days.</\cf4 \strokec4 p\cf2 \strokec2 >\
+            </\cf4 \strokec4 div\cf2 \strokec2 >\
+        </\cf4 \strokec4 div\cf2 \strokec2 >\
+        \
+        
+\f1\i \cf8 \strokec8 <!-- Progress Tab -->
+\f0\i0 \cf2 \strokec2 \
+        <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 tab-content\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 progress\cf2 \strokec2 ">\
+            <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 progress-summary\cf2 \strokec2 ">\
+                <\cf4 \strokec4 h3\cf2 \strokec2 >\uc0\u55357 \u56522  Your Journey So Far</\cf4 \strokec4 h3\cf2 \strokec2 >\
+                <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 stat\cf2 \strokec2 ">\
+                    <\cf4 \strokec4 span\cf2 \strokec2 >Days completed:</\cf4 \strokec4 span\cf2 \strokec2 >\
+                    <\cf4 \strokec4 span \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 days-completed\cf2 \strokec2 ">0</\cf4 \strokec4 span\cf2 \strokec2 >\
+                </\cf4 \strokec4 div\cf2 \strokec2 >\
+                <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 stat\cf2 \strokec2 ">\
+                    <\cf4 \strokec4 span\cf2 \strokec2 >Best pee day:</\cf4 \strokec4 span\cf2 \strokec2 >\
+                    <\cf4 \strokec4 span \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 best-pee-day\cf2 \strokec2 ">Not yet</\cf4 \strokec4 span\cf2 \strokec2 >\
+                </\cf4 \strokec4 div\cf2 \strokec2 >\
+                <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 stat\cf2 \strokec2 ">\
+                    <\cf4 \strokec4 span\cf2 \strokec2 >Best poop day:</\cf4 \strokec4 span\cf2 \strokec2 >\
+                    <\cf4 \strokec4 span \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 best-poop-day\cf2 \strokec2 ">Not yet</\cf4 \strokec4 span\cf2 \strokec2 >\
+                </\cf4 \strokec4 div\cf2 \strokec2 >\
+                <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 stat\cf2 \strokec2 ">\
+                    <\cf4 \strokec4 span\cf2 \strokec2 >Total accidents:</\cf4 \strokec4 span\cf2 \strokec2 >\
+                    <\cf4 \strokec4 span \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 total-accidents\cf2 \strokec2 ">0</\cf4 \strokec4 span\cf2 \strokec2 >\
+                </\cf4 \strokec4 div\cf2 \strokec2 >\
+            </\cf4 \strokec4 div\cf2 \strokec2 >\
+            \
+            <\cf4 \strokec4 div \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 weekly-view\cf2 \strokec2 ">\
+                <\cf4 \strokec4 h3 \cf5 \strokec5 style\cf2 \strokec2 ="\cf6 \strokec6 margin-bottom: 15px; color: #7588af;\cf2 \strokec2 ">Week 1 Progress</\cf4 \strokec4 h3\cf2 \strokec2 >\
+                <\cf4 \strokec4 div \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 week1-grid\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 week-grid\cf2 \strokec2 "></\cf4 \strokec4 div\cf2 \strokec2 >\
+                \
+                <\cf4 \strokec4 h3 \cf5 \strokec5 style\cf2 \strokec2 ="\cf6 \strokec6 margin: 25px 0 15px 0; color: #7588af;\cf2 \strokec2 ">Week 2 Progress</\cf4 \strokec4 h3\cf2 \strokec2 >\
+                <\cf4 \strokec4 div \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 week2-grid\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 week-grid\cf2 \strokec2 "></\cf4 \strokec4 div\cf2 \strokec2 >\
+            </\cf4 \strokec4 div\cf2 \strokec2 >\
+            \
+            <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 encouragement\cf2 \strokec2 ">\
+                <\cf4 \strokec4 h3\cf2 \strokec2 >\uc0\u55356 \u57119  You're Doing Great!</\cf4 \strokec4 h3\cf2 \strokec2 >\
+                <\cf4 \strokec4 p\cf2 \strokec2 >Several hard, messy weeks are normal. By 2.5 years old, this will be a non-issue!</\cf4 \strokec4 p\cf2 \strokec2 >\
+            </\cf4 \strokec4 div\cf2 \strokec2 >\
+            \
+            <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 save-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 resetProgress()\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 style\cf2 \strokec2 ="\cf6 \strokec6 background: #dc3545; margin-top: 20px;\cf2 \strokec2 ">\
+                Reset All Progress\
+            </\cf4 \strokec4 button\cf2 \strokec2 >\
+        </\cf4 \strokec4 div\cf2 \strokec2 >\
+    </\cf4 \strokec4 div\cf2 \strokec2 >\
+    \
+    <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 floating-fab\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 quickPottyTime()\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 title\cf2 \strokec2 ="\cf6 \strokec6 Quick Potty Time\cf2 \strokec2 ">\
+        \uc0\u55357 \u57021 \
+    </\cf4 \strokec4 button\cf2 \strokec2 >\
+\
+    <\cf4 \strokec4 style\cf2 \strokec2 >\
+        \cf6 \strokec6 .week-grid\cf2 \strokec2  \{\
+            \cf4 \strokec4 display\cf2 \strokec2 : grid;\
+            \cf4 \strokec4 grid-template-columns\cf2 \strokec2 : \cf7 \strokec7 repeat\cf2 \strokec2 (\cf5 \strokec5 7\cf2 \strokec2 , \cf5 \strokec5 1\cf2 \strokec2 fr);\
+            \cf4 \strokec4 gap\cf2 \strokec2 : \cf5 \strokec5 5\cf2 \strokec2 px;\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 15\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .day-cell\cf2 \strokec2  \{\
+            \cf4 \strokec4 aspect-ratio\cf2 \strokec2 : \cf5 \strokec5 1\cf2 \strokec2 ;\
+            \cf4 \strokec4 border\cf2 \strokec2 : \cf5 \strokec5 1\cf2 \strokec2 px solid #ddd;\
+            \cf4 \strokec4 border-radius\cf2 \strokec2 : \cf5 \strokec5 6\cf2 \strokec2 px;\
+            \cf4 \strokec4 display\cf2 \strokec2 : flex;\
+            \cf4 \strokec4 flex-direction\cf2 \strokec2 : column;\
+            \cf4 \strokec4 align-items\cf2 \strokec2 : center;\
+            \cf4 \strokec4 justify-content\cf2 \strokec2 : center;\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 12\cf2 \strokec2 px;\
+            \cf4 \strokec4 background\cf2 \strokec2 : white;\
+            \cf4 \strokec4 position\cf2 \strokec2 : relative;\
+        \}\
+        \
+        \cf6 \strokec6 .day-cell.completed\cf2 \strokec2  \{\
+            \cf4 \strokec4 background\cf2 \strokec2 : #e8f5e8;\
+            \cf4 \strokec4 border-color\cf2 \strokec2 : #7588af;\
+        \}\
+        \
+        \cf6 \strokec6 .day-cell.current\cf2 \strokec2  \{\
+            \cf4 \strokec4 border-color\cf2 \strokec2 : #7588af;\
+            \cf4 \strokec4 border-width\cf2 \strokec2 : \cf5 \strokec5 2\cf2 \strokec2 px;\
+            \cf4 \strokec4 background\cf2 \strokec2 : #f0f8f0;\
+        \}\
+        \
+        \cf6 \strokec6 .day-number\cf2 \strokec2  \{\
+            \cf4 \strokec4 font-weight\cf2 \strokec2 : bold;\
+            \cf4 \strokec4 margin-bottom\cf2 \strokec2 : \cf5 \strokec5 2\cf2 \strokec2 px;\
+        \}\
+        \
+        \cf6 \strokec6 .day-status\cf2 \strokec2  \{\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 10\cf2 \strokec2 px;\
+            \cf4 \strokec4 text-align\cf2 \strokec2 : center;\
+        \}\
+        \
+        \cf6 \strokec6 .quick-popup\cf2 \strokec2  \{\
+            \cf4 \strokec4 position\cf2 \strokec2 : fixed;\
+            \cf4 \strokec4 top\cf2 \strokec2 : \cf5 \strokec5 50\cf2 \strokec2 %;\
+            \cf4 \strokec4 left\cf2 \strokec2 : \cf5 \strokec5 50\cf2 \strokec2 %;\
+            \cf4 \strokec4 transform\cf2 \strokec2 : \cf7 \strokec7 translate\cf2 \strokec2 (\cf5 \strokec5 -50\cf2 \strokec2 %, \cf5 \strokec5 -50\cf2 \strokec2 %);\
+            \cf4 \strokec4 background\cf2 \strokec2 : white;\
+            \cf4 \strokec4 padding\cf2 \strokec2 : \cf5 \strokec5 30\cf2 \strokec2 px;\
+            \cf4 \strokec4 border-radius\cf2 \strokec2 : \cf5 \strokec5 12\cf2 \strokec2 px;\
+            \cf4 \strokec4 box-shadow\cf2 \strokec2 : \cf5 \strokec5 0\cf2 \strokec2  \cf5 \strokec5 10\cf2 \strokec2 px \cf5 \strokec5 30\cf2 \strokec2 px \cf7 \strokec7 rgba\cf2 \strokec2 (\cf5 \strokec5 0\cf2 \strokec2 ,\cf5 \strokec5 0\cf2 \strokec2 ,\cf5 \strokec5 0\cf2 \strokec2 ,\cf5 \strokec5 0.3\cf2 \strokec2 );\
+            \cf4 \strokec4 z-index\cf2 \strokec2 : \cf5 \strokec5 1000\cf2 \strokec2 ;\
+            \cf4 \strokec4 max-width\cf2 \strokec2 : \cf5 \strokec5 300\cf2 \strokec2 px;\
+            \cf4 \strokec4 width\cf2 \strokec2 : \cf5 \strokec5 90\cf2 \strokec2 %;\
+            \cf4 \strokec4 text-align\cf2 \strokec2 : center;\
+            \cf4 \strokec4 display\cf2 \strokec2 : none;\
+        \}\
+        \
+        \cf6 \strokec6 .popup-backdrop\cf2 \strokec2  \{\
+            \cf4 \strokec4 position\cf2 \strokec2 : fixed;\
+            \cf4 \strokec4 top\cf2 \strokec2 : \cf5 \strokec5 0\cf2 \strokec2 ;\
+            \cf4 \strokec4 left\cf2 \strokec2 : \cf5 \strokec5 0\cf2 \strokec2 ;\
+            \cf4 \strokec4 width\cf2 \strokec2 : \cf5 \strokec5 100\cf2 \strokec2 %;\
+            \cf4 \strokec4 height\cf2 \strokec2 : \cf5 \strokec5 100\cf2 \strokec2 %;\
+            \cf4 \strokec4 background\cf2 \strokec2 : \cf7 \strokec7 rgba\cf2 \strokec2 (\cf5 \strokec5 0\cf2 \strokec2 ,\cf5 \strokec5 0\cf2 \strokec2 ,\cf5 \strokec5 0\cf2 \strokec2 ,\cf5 \strokec5 0.5\cf2 \strokec2 );\
+            \cf4 \strokec4 z-index\cf2 \strokec2 : \cf5 \strokec5 999\cf2 \strokec2 ;\
+            \cf4 \strokec4 display\cf2 \strokec2 : none;\
+        \}\
+        \
+        \cf6 \strokec6 .quick-buttons\cf2 \strokec2  \{\
+            \cf4 \strokec4 display\cf2 \strokec2 : grid;\
+            \cf4 \strokec4 grid-template-columns\cf2 \strokec2 : \cf5 \strokec5 1\cf2 \strokec2 fr \cf5 \strokec5 1\cf2 \strokec2 fr;\
+            \cf4 \strokec4 gap\cf2 \strokec2 : \cf5 \strokec5 10\cf2 \strokec2 px;\
+            \cf4 \strokec4 margin\cf2 \strokec2 : \cf5 \strokec5 20\cf2 \strokec2 px \cf5 \strokec5 0\cf2 \strokec2 ;\
+        \}\
+        \
+        \cf6 \strokec6 .quick-btn\cf2 \strokec2  \{\
+            \cf4 \strokec4 padding\cf2 \strokec2 : \cf5 \strokec5 15\cf2 \strokec2 px;\
+            \cf4 \strokec4 border\cf2 \strokec2 : none;\
+            \cf4 \strokec4 border-radius\cf2 \strokec2 : \cf5 \strokec5 8\cf2 \strokec2 px;\
+            \cf4 \strokec4 font-size\cf2 \strokec2 : \cf5 \strokec5 16\cf2 \strokec2 px;\
+            \cf4 \strokec4 cursor\cf2 \strokec2 : pointer;\
+            \cf4 \strokec4 transition\cf2 \strokec2 : transform \cf5 \strokec5 0.2\cf2 \strokec2 s;\
+        \}\
+        \
+        \cf6 \strokec6 .quick-btn:hover\cf2 \strokec2  \{\
+            \cf4 \strokec4 transform\cf2 \strokec2 : \cf7 \strokec7 scale\cf2 \strokec2 (\cf5 \strokec5 1.05\cf2 \strokec2 );\
+        \}\
+        \
+        \cf6 \strokec6 .success-btn\cf2 \strokec2  \{\
+            \cf4 \strokec4 background\cf2 \strokec2 : #7588af;\
+            \cf4 \strokec4 color\cf2 \strokec2 : white;\
+        \}\
+        \
+        \cf6 \strokec6 .accident-btn\cf2 \strokec2  \{\
+            \cf4 \strokec4 background\cf2 \strokec2 : #ffc107;\
+            \cf4 \strokec4 color\cf2 \strokec2 : #333;\
+        \}\
+    </\cf4 \strokec4 style\cf2 \strokec2 >\
+\
+    <\cf4 \strokec4 script\cf2 \strokec2 >\
+        
+\f1\i \cf8 \strokec8 // App state
+\f0\i0 \cf2 \strokec2 \
+        \cf9 \strokec9 let\cf2 \strokec2  currentDay \cf7 \strokec7 =\cf2 \strokec2  \cf5 \strokec5 1\cf2 \strokec2 ;\
+        \cf9 \strokec9 let\cf2 \strokec2  appData \cf7 \strokec7 =\cf2 \strokec2  \{\
+            \cf4 \strokec4 days\cf7 \strokec7 :\cf2 \strokec2  \{\},\
+            \cf4 \strokec4 startDate\cf7 \strokec7 :\cf2 \strokec2  \cf9 \strokec9 new\cf2 \strokec2  \cf5 \strokec5 Date\cf2 \strokec2 ().\cf7 \strokec7 toDateString\cf2 \strokec2 ()\
+        \};\
+        \
+        
+\f1\i \cf8 \strokec8 // Load saved data
+\f0\i0 \cf2 \strokec2 \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 loadData\cf2 \strokec2 () \{\
+            \cf9 \strokec9 const\cf2 \strokec2  saved \cf7 \strokec7 =\cf2 \strokec2  \cf5 \strokec5 JSON\cf2 \strokec2 .\cf7 \strokec7 parse\cf2 \strokec2 (\cf7 \strokec7 window\cf2 \strokec2 .localStorage\cf7 \strokec7 ?.getItem\cf2 \strokec2 (\cf6 \strokec6 'pottyTrainingData'\cf2 \strokec2 ) \cf7 \strokec7 ||\cf2 \strokec2  \cf6 \strokec6 'null'\cf2 \strokec2 );\
+            \cf9 \strokec9 if\cf2 \strokec2  (saved) \{\
+                appData \cf7 \strokec7 =\cf2 \strokec2  saved;\
+                
+\f1\i \cf8 \strokec8 // Check if we need to advance the day based on real time
+\f0\i0 \cf2 \strokec2 \
+                \cf9 \strokec9 const\cf2 \strokec2  startDate \cf7 \strokec7 =\cf2 \strokec2  \cf9 \strokec9 new\cf2 \strokec2  \cf5 \strokec5 Date\cf2 \strokec2 (appData.startDate);\
+                \cf9 \strokec9 const\cf2 \strokec2  today \cf7 \strokec7 =\cf2 \strokec2  \cf9 \strokec9 new\cf2 \strokec2  \cf5 \strokec5 Date\cf2 \strokec2 ();\
+                \cf9 \strokec9 const\cf2 \strokec2  daysDiff \cf7 \strokec7 =\cf2 \strokec2  \cf5 \strokec5 Math\cf2 \strokec2 .\cf7 \strokec7 floor\cf2 \strokec2 ((today \cf7 \strokec7 -\cf2 \strokec2  startDate) \cf7 \strokec7 /\cf2 \strokec2  (\cf5 \strokec5 1000\cf2 \strokec2  \cf7 \strokec7 *\cf2 \strokec2  \cf5 \strokec5 60\cf2 \strokec2  \cf7 \strokec7 *\cf2 \strokec2  \cf5 \strokec5 60\cf2 \strokec2  \cf7 \strokec7 *\cf2 \strokec2  \cf5 \strokec5 24\cf2 \strokec2 )) \cf7 \strokec7 +\cf2 \strokec2  \cf5 \strokec5 1\cf2 \strokec2 ;\
+                \cf9 \strokec9 if\cf2 \strokec2  (daysDiff \cf7 \strokec7 >\cf2 \strokec2  currentDay \cf7 \strokec7 &&\cf2 \strokec2  daysDiff \cf7 \strokec7 <=\cf2 \strokec2  \cf5 \strokec5 14\cf2 \strokec2 ) \{\
+                    currentDay \cf7 \strokec7 =\cf2 \strokec2  \cf5 \strokec5 Math\cf2 \strokec2 .\cf7 \strokec7 min\cf2 \strokec2 (daysDiff, \cf5 \strokec5 14\cf2 \strokec2 );\
+                \}\
+            \}\
+            \cf7 \strokec7 updateDisplay\cf2 \strokec2 ();\
+        \}\
+        \
+        
+\f1\i \cf8 \strokec8 // Save data
+\f0\i0 \cf2 \strokec2 \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 saveData\cf2 \strokec2 () \{\
+            \cf9 \strokec9 try\cf2 \strokec2  \{\
+                \cf7 \strokec7 window\cf2 \strokec2 .localStorage\cf7 \strokec7 ?.setItem\cf2 \strokec2 (\cf6 \strokec6 'pottyTrainingData'\cf2 \strokec2 , \cf5 \strokec5 JSON\cf2 \strokec2 .\cf7 \strokec7 stringify\cf2 \strokec2 (appData));\
+            \} \cf9 \strokec9 catch\cf2 \strokec2  (e) \{\
+                \cf5 \strokec5 console\cf2 \strokec2 .\cf7 \strokec7 log\cf2 \strokec2 (\cf6 \strokec6 'Storage not available, data will be lost on refresh'\cf2 \strokec2 );\
+            \}\
+        \}\
+        \
+        
+\f1\i \cf8 \strokec8 // Initialize day data if needed
+\f0\i0 \cf2 \strokec2 \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 initDay\cf2 \strokec2 (day) \{\
+            \cf9 \strokec9 if\cf2 \strokec2  (\cf7 \strokec7 !\cf2 \strokec2 appData.days[day]) \{\
+                appData.days[day] \cf7 \strokec7 =\cf2 \strokec2  \{\
+                    \cf4 \strokec4 pee\cf7 \strokec7 :\cf2 \strokec2  \cf9 \strokec9 null\cf2 \strokec2 ,\
+                    \cf4 \strokec4 poop\cf7 \strokec7 :\cf2 \strokec2  \cf9 \strokec9 null\cf2 \strokec2 ,\
+                    \cf4 \strokec4 accidents\cf7 \strokec7 :\cf2 \strokec2  \cf5 \strokec5 0\cf2 \strokec2 ,\
+                    \cf4 \strokec4 notes\cf7 \strokec7 :\cf2 \strokec2  \cf6 \strokec6 ''\cf2 \strokec2 \
+                \};\
+            \}\
+        \}\
+        \
+        
+\f1\i \cf8 \strokec8 // Tab switching
+\f0\i0 \cf2 \strokec2 \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 showTab\cf2 \strokec2 (tabName) \{\
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 querySelectorAll\cf2 \strokec2 (\cf6 \strokec6 '.nav-tab'\cf2 \strokec2 ).\cf7 \strokec7 forEach\cf2 \strokec2 (tab \cf7 \strokec7 =>\cf2 \strokec2  tab.classList.\cf7 \strokec7 remove\cf2 \strokec2 (\cf6 \strokec6 'active'\cf2 \strokec2 ));\
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 querySelectorAll\cf2 \strokec2 (\cf6 \strokec6 '.tab-content'\cf2 \strokec2 ).\cf7 \strokec7 forEach\cf2 \strokec2 (content \cf7 \strokec7 =>\cf2 \strokec2  content.classList.\cf7 \strokec7 remove\cf2 \strokec2 (\cf6 \strokec6 'active'\cf2 \strokec2 ));\
+            \
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 querySelector\cf2 \strokec2 (`\cf6 \strokec6 [onclick="showTab('\cf2 \strokec2 $\{tabName\}\cf6 \strokec6 ')"]\cf2 \strokec2 `).classList.\cf7 \strokec7 add\cf2 \strokec2 (\cf6 \strokec6 'active'\cf2 \strokec2 );\
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (tabName).classList.\cf7 \strokec7 add\cf2 \strokec2 (\cf6 \strokec6 'active'\cf2 \strokec2 );\
+            \
+            \cf9 \strokec9 if\cf2 \strokec2  (tabName \cf7 \strokec7 ===\cf2 \strokec2  \cf6 \strokec6 'progress'\cf2 \strokec2 ) \{\
+                \cf7 \strokec7 updateProgressView\cf2 \strokec2 ();\
+            \}\
+        \}\
+        \
+        
+\f1\i \cf8 \strokec8 // Day navigation
+\f0\i0 \cf2 \strokec2 \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 changeDay\cf2 \strokec2 (direction) \{\
+            \cf9 \strokec9 const\cf2 \strokec2  newDay \cf7 \strokec7 =\cf2 \strokec2  currentDay \cf7 \strokec7 +\cf2 \strokec2  direction;\
+            \cf9 \strokec9 if\cf2 \strokec2  (newDay \cf7 \strokec7 >=\cf2 \strokec2  \cf5 \strokec5 1\cf2 \strokec2  \cf7 \strokec7 &&\cf2 \strokec2  newDay \cf7 \strokec7 <=\cf2 \strokec2  \cf5 \strokec5 14\cf2 \strokec2 ) \{\
+                currentDay \cf7 \strokec7 =\cf2 \strokec2  newDay;\
+                \cf7 \strokec7 updateDisplay\cf2 \strokec2 ();\
+            \}\
+        \}\
+        \
+        
+\f1\i \cf8 \strokec8 // Option selection
+\f0\i0 \cf2 \strokec2 \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 selectOption\cf2 \strokec2 (type, value) \{\
+            \cf7 \strokec7 initDay\cf2 \strokec2 (currentDay);\
+            appData.days[currentDay][type] \cf7 \strokec7 =\cf2 \strokec2  value;\
+            \
+            
+\f1\i \cf8 \strokec8 // Update UI
+\f0\i0 \cf2 \strokec2 \
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 querySelectorAll\cf2 \strokec2 (`\cf6 \strokec6 [data-type="\cf2 \strokec2 $\{type\}\cf6 \strokec6 "]\cf2 \strokec2 `).\cf7 \strokec7 forEach\cf2 \strokec2 (btn \cf7 \strokec7 =>\cf2 \strokec2  \{\
+                btn.classList.\cf7 \strokec7 remove\cf2 \strokec2 (\cf6 \strokec6 'selected'\cf2 \strokec2 );\
+            \});\
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 querySelector\cf2 \strokec2 (`\cf6 \strokec6 [data-type="\cf2 \strokec2 $\{type\}\cf6 \strokec6 "][data-value="\cf2 \strokec2 $\{value\}\cf6 \strokec6 "]\cf2 \strokec2 `).classList.\cf7 \strokec7 add\cf2 \strokec2 (\cf6 \strokec6 'selected'\cf2 \strokec2 );\
+            \
+            \cf7 \strokec7 saveData\cf2 \strokec2 ();\
+        \}\
+        \
+        
+\f1\i \cf8 \strokec8 // Accident counter
+\f0\i0 \cf2 \strokec2 \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 changeAccidents\cf2 \strokec2 (direction) \{\
+            \cf7 \strokec7 initDay\cf2 \strokec2 (currentDay);\
+            \cf9 \strokec9 const\cf2 \strokec2  current \cf7 \strokec7 =\cf2 \strokec2  appData.days[currentDay].accidents \cf7 \strokec7 ||\cf2 \strokec2  \cf5 \strokec5 0\cf2 \strokec2 ;\
+            \cf9 \strokec9 const\cf2 \strokec2  newCount \cf7 \strokec7 =\cf2 \strokec2  \cf5 \strokec5 Math\cf2 \strokec2 .\cf7 \strokec7 max\cf2 \strokec2 (\cf5 \strokec5 0\cf2 \strokec2 , current \cf7 \strokec7 +\cf2 \strokec2  direction);\
+            appData.days[currentDay].accidents \cf7 \strokec7 =\cf2 \strokec2  newCount;\
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (\cf6 \strokec6 'accident-count'\cf2 \strokec2 ).textContent \cf7 \strokec7 =\cf2 \strokec2  newCount;\
+            \cf7 \strokec7 saveData\cf2 \strokec2 ();\
+        \}\
+        \
+        
+\f1\i \cf8 \strokec8 // Save current day
+\f0\i0 \cf2 \strokec2 \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 saveDay\cf2 \strokec2 () \{\
+            \cf7 \strokec7 initDay\cf2 \strokec2 (currentDay);\
+            \cf9 \strokec9 const\cf2 \strokec2  notes \cf7 \strokec7 =\cf2 \strokec2  \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (\cf6 \strokec6 'daily-notes'\cf2 \strokec2 ).value;\
+            appData.days[currentDay].notes \cf7 \strokec7 =\cf2 \strokec2  notes;\
+            \cf7 \strokec7 saveData\cf2 \strokec2 ();\
+            \
+            
+\f1\i \cf8 \strokec8 // Show success feedback
+\f0\i0 \cf2 \strokec2 \
+            \cf9 \strokec9 const\cf2 \strokec2  btn \cf7 \strokec7 =\cf2 \strokec2  \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 querySelector\cf2 \strokec2 (\cf6 \strokec6 '.save-btn'\cf2 \strokec2 );\
+            \cf9 \strokec9 const\cf2 \strokec2  originalText \cf7 \strokec7 =\cf2 \strokec2  btn.textContent;\
+            btn.textContent \cf7 \strokec7 =\cf2 \strokec2  \cf6 \strokec6 '\uc0\u10003  Saved!'\cf2 \strokec2 ;\
+            btn.style.background \cf7 \strokec7 =\cf2 \strokec2  \cf6 \strokec6 '#28a745'\cf2 \strokec2 ;\
+            \cf7 \strokec7 setTimeout\cf2 \strokec2 (() \cf7 \strokec7 =>\cf2 \strokec2  \{\
+                btn.textContent \cf7 \strokec7 =\cf2 \strokec2  originalText;\
+                btn.style.background \cf7 \strokec7 =\cf2 \strokec2  \cf6 \strokec6 '#7588af'\cf2 \strokec2 ;\
+            \}, \cf5 \strokec5 1500\cf2 \strokec2 );\
+        \}\
+        \
+        
+\f1\i \cf8 \strokec8 // Update display for current day
+\f0\i0 \cf2 \strokec2 \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 updateDisplay\cf2 \strokec2 () \{\
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (\cf6 \strokec6 'current-day-number'\cf2 \strokec2 ).textContent \cf7 \strokec7 =\cf2 \strokec2  currentDay;\
+            \
+            \cf7 \strokec7 initDay\cf2 \strokec2 (currentDay);\
+            \cf9 \strokec9 const\cf2 \strokec2  dayData \cf7 \strokec7 =\cf2 \strokec2  appData.days[currentDay];\
+            \
+            
+\f1\i \cf8 \strokec8 // Reset all selections
+\f0\i0 \cf2 \strokec2 \
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 querySelectorAll\cf2 \strokec2 (\cf6 \strokec6 '.option-btn'\cf2 \strokec2 ).\cf7 \strokec7 forEach\cf2 \strokec2 (btn \cf7 \strokec7 =>\cf2 \strokec2  btn.classList.\cf7 \strokec7 remove\cf2 \strokec2 (\cf6 \strokec6 'selected'\cf2 \strokec2 ));\
+            \
+            
+\f1\i \cf8 \strokec8 // Set current selections
+\f0\i0 \cf2 \strokec2 \
+            \cf9 \strokec9 if\cf2 \strokec2  (dayData.pee) \{\
+                \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 querySelector\cf2 \strokec2 (`\cf6 \strokec6 [data-type="pee"][data-value="\cf2 \strokec2 $\{dayData.pee\}\cf6 \strokec6 "]\cf2 \strokec2 `).classList.\cf7 \strokec7 add\cf2 \strokec2 (\cf6 \strokec6 'selected'\cf2 \strokec2 );\
+            \}\
+            \cf9 \strokec9 if\cf2 \strokec2  (dayData.poop) \{\
+                \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 querySelector\cf2 \strokec2 (`\cf6 \strokec6 [data-type="poop"][data-value="\cf2 \strokec2 $\{dayData.poop\}\cf6 \strokec6 "]\cf2 \strokec2 `).classList.\cf7 \strokec7 add\cf2 \strokec2 (\cf6 \strokec6 'selected'\cf2 \strokec2 );\
+            \}\
+            \
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (\cf6 \strokec6 'accident-count'\cf2 \strokec2 ).textContent \cf7 \strokec7 =\cf2 \strokec2  dayData.accidents \cf7 \strokec7 ||\cf2 \strokec2  \cf5 \strokec5 0\cf2 \strokec2 ;\
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (\cf6 \strokec6 'daily-notes'\cf2 \strokec2 ).value \cf7 \strokec7 =\cf2 \strokec2  dayData.notes \cf7 \strokec7 ||\cf2 \strokec2  \cf6 \strokec6 ''\cf2 \strokec2 ;\
+        \}\
+        \
+        
+\f1\i \cf8 \strokec8 // Progress view
+\f0\i0 \cf2 \strokec2 \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 updateProgressView\cf2 \strokec2 () \{\
+            \cf9 \strokec9 const\cf2 \strokec2  completedDays \cf7 \strokec7 =\cf2 \strokec2  \cf5 \strokec5 Object\cf2 \strokec2 .\cf7 \strokec7 keys\cf2 \strokec2 (appData.days).\cf7 \strokec7 filter\cf2 \strokec2 (day \cf7 \strokec7 =>\cf2 \strokec2  \{\
+                \cf9 \strokec9 const\cf2 \strokec2  data \cf7 \strokec7 =\cf2 \strokec2  appData.days[day];\
+                \cf9 \strokec9 return\cf2 \strokec2  data.pee \cf7 \strokec7 ||\cf2 \strokec2  data.poop \cf7 \strokec7 ||\cf2 \strokec2  data.accidents \cf7 \strokec7 >\cf2 \strokec2  \cf5 \strokec5 0\cf2 \strokec2  \cf7 \strokec7 ||\cf2 \strokec2  data.notes;\
+            \}).length;\
+            \
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (\cf6 \strokec6 'days-completed'\cf2 \strokec2 ).textContent \cf7 \strokec7 =\cf2 \strokec2  completedDays;\
+            \
+            
+\f1\i \cf8 \strokec8 // Find best days
+\f0\i0 \cf2 \strokec2 \
+            \cf9 \strokec9 let\cf2 \strokec2  bestPeeDay \cf7 \strokec7 =\cf2 \strokec2  \cf6 \strokec6 'Not yet'\cf2 \strokec2 ;\
+            \cf9 \strokec9 let\cf2 \strokec2  bestPoopDay \cf7 \strokec7 =\cf2 \strokec2  \cf6 \strokec6 'Not yet'\cf2 \strokec2 ;\
+            \cf9 \strokec9 let\cf2 \strokec2  totalAccidents \cf7 \strokec7 =\cf2 \strokec2  \cf5 \strokec5 0\cf2 \strokec2 ;\
+            \
+            \cf5 \strokec5 Object\cf2 \strokec2 .\cf7 \strokec7 keys\cf2 \strokec2 (appData.days).\cf7 \strokec7 forEach\cf2 \strokec2 (day \cf7 \strokec7 =>\cf2 \strokec2  \{\
+                \cf9 \strokec9 const\cf2 \strokec2  data \cf7 \strokec7 =\cf2 \strokec2  appData.days[day];\
+                \cf9 \strokec9 if\cf2 \strokec2  (data.pee \cf7 \strokec7 ===\cf2 \strokec2  \cf6 \strokec6 'all'\cf2 \strokec2 ) bestPeeDay \cf7 \strokec7 =\cf2 \strokec2  `\cf6 \strokec6 Day \cf2 \strokec2 $\{day\}`;\
+                \cf9 \strokec9 if\cf2 \strokec2  (data.poop \cf7 \strokec7 ===\cf2 \strokec2  \cf6 \strokec6 'all'\cf2 \strokec2 ) bestPoopDay \cf7 \strokec7 =\cf2 \strokec2  `\cf6 \strokec6 Day \cf2 \strokec2 $\{day\}`;\
+                totalAccidents \cf7 \strokec7 +=\cf2 \strokec2  data.accidents \cf7 \strokec7 ||\cf2 \strokec2  \cf5 \strokec5 0\cf2 \strokec2 ;\
+            \});\
+            \
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (\cf6 \strokec6 'best-pee-day'\cf2 \strokec2 ).textContent \cf7 \strokec7 =\cf2 \strokec2  bestPeeDay;\
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (\cf6 \strokec6 'best-poop-day'\cf2 \strokec2 ).textContent \cf7 \strokec7 =\cf2 \strokec2  bestPoopDay;\
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (\cf6 \strokec6 'total-accidents'\cf2 \strokec2 ).textContent \cf7 \strokec7 =\cf2 \strokec2  totalAccidents;\
+            \
+            
+\f1\i \cf8 \strokec8 // Update week grids
+\f0\i0 \cf2 \strokec2 \
+            \cf7 \strokec7 updateWeekGrid\cf2 \strokec2 (\cf6 \strokec6 'week1-grid'\cf2 \strokec2 , \cf5 \strokec5 1\cf2 \strokec2 , \cf5 \strokec5 7\cf2 \strokec2 );\
+            \cf7 \strokec7 updateWeekGrid\cf2 \strokec2 (\cf6 \strokec6 'week2-grid'\cf2 \strokec2 , \cf5 \strokec5 8\cf2 \strokec2 , \cf5 \strokec5 14\cf2 \strokec2 );\
+        \}\
+        \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 updateWeekGrid\cf2 \strokec2 (containerId, startDay, endDay) \{\
+            \cf9 \strokec9 const\cf2 \strokec2  container \cf7 \strokec7 =\cf2 \strokec2  \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (containerId);\
+            container.innerHTML \cf7 \strokec7 =\cf2 \strokec2  \cf6 \strokec6 ''\cf2 \strokec2 ;\
+            \
+            \cf9 \strokec9 for\cf2 \strokec2  (\cf9 \strokec9 let\cf2 \strokec2  day \cf7 \strokec7 =\cf2 \strokec2  startDay; day \cf7 \strokec7 <=\cf2 \strokec2  endDay; day\cf7 \strokec7 ++\cf2 \strokec2 ) \{\
+                \cf9 \strokec9 const\cf2 \strokec2  dayCell \cf7 \strokec7 =\cf2 \strokec2  \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 createElement\cf2 \strokec2 (\cf6 \strokec6 'div'\cf2 \strokec2 );\
+                dayCell.className \cf7 \strokec7 =\cf2 \strokec2  \cf6 \strokec6 'day-cell'\cf2 \strokec2 ;\
+                \
+                \cf9 \strokec9 if\cf2 \strokec2  (day \cf7 \strokec7 ===\cf2 \strokec2  currentDay) \{\
+                    dayCell.classList.\cf7 \strokec7 add\cf2 \strokec2 (\cf6 \strokec6 'current'\cf2 \strokec2 );\
+                \}\
+                \
+                \cf9 \strokec9 const\cf2 \strokec2  dayData \cf7 \strokec7 =\cf2 \strokec2  appData.days[day];\
+                \cf9 \strokec9 if\cf2 \strokec2  (dayData \cf7 \strokec7 &&\cf2 \strokec2  (dayData.pee \cf7 \strokec7 ||\cf2 \strokec2  dayData.poop \cf7 \strokec7 ||\cf2 \strokec2  dayData.accidents \cf7 \strokec7 >\cf2 \strokec2  \cf5 \strokec5 0\cf2 \strokec2 )) \{\
+                    dayCell.classList.\cf7 \strokec7 add\cf2 \strokec2 (\cf6 \strokec6 'completed'\cf2 \strokec2 );\
+                \}\
+                \
+                dayCell.innerHTML \cf7 \strokec7 =\cf2 \strokec2  `\
+                    <div class="day-number">$\{day\}</div>\
+                    <div class="day-status">\
+                        $\{dayData ? getStatusEmoji(dayData) : ''\}\
+                    </div>\
+                `;\
+                \
+                dayCell.onclick \cf7 \strokec7 =\cf2 \strokec2  () \cf7 \strokec7 =>\cf2 \strokec2  \{\
+                    currentDay \cf7 \strokec7 =\cf2 \strokec2  day;\
+                    \cf7 \strokec7 showTab\cf2 \strokec2 (\cf6 \strokec6 'tracker'\cf2 \strokec2 );\
+                    \cf7 \strokec7 updateDisplay\cf2 \strokec2 ();\
+                \};\
+                \
+                container.\cf7 \strokec7 appendChild\cf2 \strokec2 (dayCell);\
+            \}\
+        \}\
+        \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 getStatusEmoji\cf2 \strokec2 (data) \{\
+            \cf9 \strokec9 if\cf2 \strokec2  (data.pee \cf7 \strokec7 ===\cf2 \strokec2  \cf6 \strokec6 'all'\cf2 \strokec2  \cf7 \strokec7 &&\cf2 \strokec2  data.poop \cf7 \strokec7 ===\cf2 \strokec2  \cf6 \strokec6 'all'\cf2 \strokec2 ) \cf9 \strokec9 return\cf2 \strokec2  \cf6 \strokec6 '\uc0\u55356 \u57119 '\cf2 \strokec2 ;\
+            \cf9 \strokec9 if\cf2 \strokec2  (data.pee \cf7 \strokec7 ===\cf2 \strokec2  \cf6 \strokec6 'all'\cf2 \strokec2  \cf7 \strokec7 ||\cf2 \strokec2  data.poop \cf7 \strokec7 ===\cf2 \strokec2  \cf6 \strokec6 'all'\cf2 \strokec2 ) \cf9 \strokec9 return\cf2 \strokec2  \cf6 \strokec6 '\uc0\u11088 '\cf2 \strokec2 ;\
+            \cf9 \strokec9 if\cf2 \strokec2  (data.pee \cf7 \strokec7 ===\cf2 \strokec2  \cf6 \strokec6 'most'\cf2 \strokec2  \cf7 \strokec7 ||\cf2 \strokec2  data.poop \cf7 \strokec7 ===\cf2 \strokec2  \cf6 \strokec6 'most'\cf2 \strokec2 ) \cf9 \strokec9 return\cf2 \strokec2  \cf6 \strokec6 '\uc0\u55357 \u56397 '\cf2 \strokec2 ;\
+            \cf9 \strokec9 if\cf2 \strokec2  (data.pee \cf7 \strokec7 ||\cf2 \strokec2  data.poop) \cf9 \strokec9 return\cf2 \strokec2  \cf6 \strokec6 '\uc0\u55357 \u56520 '\cf2 \strokec2 ;\
+            \cf9 \strokec9 return\cf2 \strokec2  \cf6 \strokec6 '\uc0\u55357 \u56541 '\cf2 \strokec2 ;\
+        \}\
+        \
+        
+\f1\i \cf8 \strokec8 // Quick potty popup
+\f0\i0 \cf2 \strokec2 \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 quickPottyTime\cf2 \strokec2 () \{\
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (\cf6 \strokec6 'popup-backdrop'\cf2 \strokec2 ).style.display \cf7 \strokec7 =\cf2 \strokec2  \cf6 \strokec6 'block'\cf2 \strokec2 ;\
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (\cf6 \strokec6 'quick-popup'\cf2 \strokec2 ).style.display \cf7 \strokec7 =\cf2 \strokec2  \cf6 \strokec6 'block'\cf2 \strokec2 ;\
+        \}\
+        \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 closePopup\cf2 \strokec2 () \{\
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (\cf6 \strokec6 'popup-backdrop'\cf2 \strokec2 ).style.display \cf7 \strokec7 =\cf2 \strokec2  \cf6 \strokec6 'none'\cf2 \strokec2 ;\
+            \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 getElementById\cf2 \strokec2 (\cf6 \strokec6 'quick-popup'\cf2 \strokec2 ).style.display \cf7 \strokec7 =\cf2 \strokec2  \cf6 \strokec6 'none'\cf2 \strokec2 ;\
+        \}\
+        \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 quickSuccess\cf2 \strokec2 () \{\
+            \cf7 \strokec7 initDay\cf2 \strokec2 (currentDay);\
+            \cf9 \strokec9 if\cf2 \strokec2  (\cf7 \strokec7 !\cf2 \strokec2 appData.days[currentDay].pee \cf7 \strokec7 ||\cf2 \strokec2  appData.days[currentDay].pee \cf7 \strokec7 ===\cf2 \strokec2  \cf6 \strokec6 'none'\cf2 \strokec2 ) \{\
+                appData.days[currentDay].pee \cf7 \strokec7 =\cf2 \strokec2  \cf6 \strokec6 'partial'\cf2 \strokec2 ;\
+            \}\
+            \cf7 \strokec7 saveData\cf2 \strokec2 ();\
+            \cf7 \strokec7 closePopup\cf2 \strokec2 ();\
+            \
+            
+\f1\i \cf8 \strokec8 // Show encouragement
+\f0\i0 \cf2 \strokec2 \
+            \cf7 \strokec7 alert\cf2 \strokec2 (\cf6 \strokec6 'Great job! \uc0\u55356 \u57225 '\cf2 \strokec2 );\
+        \}\
+        \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 quickAccident\cf2 \strokec2 () \{\
+            \cf7 \strokec7 initDay\cf2 \strokec2 (currentDay);\
+            appData.days[currentDay].accidents \cf7 \strokec7 =\cf2 \strokec2  (appData.days[currentDay].accidents \cf7 \strokec7 ||\cf2 \strokec2  \cf5 \strokec5 0\cf2 \strokec2 ) \cf7 \strokec7 +\cf2 \strokec2  \cf5 \strokec5 1\cf2 \strokec2 ;\
+            \cf7 \strokec7 saveData\cf2 \strokec2 ();\
+            \cf7 \strokec7 closePopup\cf2 \strokec2 ();\
+            \cf7 \strokec7 updateDisplay\cf2 \strokec2 ();\
+        \}\
+        \
+        \cf9 \strokec9 function\cf2 \strokec2  \cf7 \strokec7 resetProgress\cf2 \strokec2 () \{\
+            \cf9 \strokec9 if\cf2 \strokec2  (\cf7 \strokec7 confirm\cf2 \strokec2 (\cf6 \strokec6 'Are you sure you want to reset all progress? This cannot be undone.'\cf2 \strokec2 )) \{\
+                appData \cf7 \strokec7 =\cf2 \strokec2  \{\
+                    \cf4 \strokec4 days\cf7 \strokec7 :\cf2 \strokec2  \{\},\
+                    \cf4 \strokec4 startDate\cf7 \strokec7 :\cf2 \strokec2  \cf9 \strokec9 new\cf2 \strokec2  \cf5 \strokec5 Date\cf2 \strokec2 ().\cf7 \strokec7 toDateString\cf2 \strokec2 ()\
+                \};\
+                currentDay \cf7 \strokec7 =\cf2 \strokec2  \cf5 \strokec5 1\cf2 \strokec2 ;\
+                \cf7 \strokec7 saveData\cf2 \strokec2 ();\
+                \cf7 \strokec7 updateDisplay\cf2 \strokec2 ();\
+                \cf7 \strokec7 updateProgressView\cf2 \strokec2 ();\
+            \}\
+        \}\
+        \
+        
+\f1\i \cf8 \strokec8 // Initialize app
+\f0\i0 \cf2 \strokec2 \
+        \cf7 \strokec7 document\cf2 \strokec2 .\cf7 \strokec7 addEventListener\cf2 \strokec2 (\cf6 \strokec6 'DOMContentLoaded'\cf2 \strokec2 , \cf9 \strokec9 function\cf2 \strokec2 () \{\
+            \cf7 \strokec7 loadData\cf2 \strokec2 ();\
+            \
+            
+\f1\i \cf8 \strokec8 // Add service worker for PWA functionality
+\f0\i0 \cf2 \strokec2 \
+            \cf9 \strokec9 if\cf2 \strokec2  (\cf6 \strokec6 'serviceWorker'\cf2 \strokec2  \cf9 \strokec9 in\cf2 \strokec2  \cf7 \strokec7 navigator\cf2 \strokec2 ) \{\
+                \cf7 \strokec7 navigator\cf2 \strokec2 .serviceWorker.\cf7 \strokec7 register\cf2 \strokec2 (\cf6 \strokec6 'data:text/javascript,console.log("SW registered")'\cf2 \strokec2 ).\cf9 \strokec9 catch\cf2 \strokec2 (() \cf7 \strokec7 =>\cf2 \strokec2  \{\});\
+            \}\
+        \});\
+    </\cf4 \strokec4 script\cf2 \strokec2 >\
+    \
+    
+\f1\i \cf8 \strokec8 <!-- Quick Popup -->
+\f0\i0 \cf2 \strokec2 \
+    <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 popup-backdrop\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 popup-backdrop\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 closePopup()\cf2 \strokec2 "></\cf4 \strokec4 div\cf2 \strokec2 >\
+    <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 quick-popup\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 id\cf2 \strokec2 ="\cf6 \strokec6 quick-popup\cf2 \strokec2 ">\
+        <\cf4 \strokec4 h3 \cf5 \strokec5 style\cf2 \strokec2 ="\cf6 \strokec6 margin-bottom: 15px; color: #7588af;\cf2 \strokec2 ">Quick Log</\cf4 \strokec4 h3\cf2 \strokec2 >\
+        <\cf4 \strokec4 p \cf5 \strokec5 style\cf2 \strokec2 ="\cf6 \strokec6 margin-bottom: 20px; color: #666;\cf2 \strokec2 ">What just happened?</\cf4 \strokec4 p\cf2 \strokec2 >\
+        <\cf4 \strokec4 div \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 quick-buttons\cf2 \strokec2 ">\
+            <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 quick-btn success-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 quickSuccess()\cf2 \strokec2 ">\uc0\u10003  Success!</\cf4 \strokec4 button\cf2 \strokec2 >\
+            <\cf4 \strokec4 button \cf5 \strokec5 class\cf2 \strokec2 ="\cf6 \strokec6 quick-btn accident-btn\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 quickAccident()\cf2 \strokec2 ">Oops!</\cf4 \strokec4 button\cf2 \strokec2 >\
+        </\cf4 \strokec4 div\cf2 \strokec2 >\
+        <\cf4 \strokec4 button \cf5 \strokec5 onclick\cf2 \strokec2 ="\cf6 \strokec6 closePopup()\cf2 \strokec2 "\cf4 \strokec4  \cf5 \strokec5 style\cf2 \strokec2 ="\cf6 \strokec6 background: #6c757d; color: white; border: none; padding: 8px 16px; border-radius: 6px;\cf2 \strokec2 ">Close</\cf4 \strokec4 button\cf2 \strokec2 >\
+    </\cf4 \strokec4 div\cf2 \strokec2 >\
+</\cf4 \strokec4 body\cf2 \strokec2 >\
+</\cf4 \strokec4 html\cf2 \strokec2 >}
